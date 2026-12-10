@@ -79,7 +79,7 @@ Requirements: an Azure subscription (e.g. *Azure for Students*), an Azure ML wor
 
 1. On the Compute Instance, open a Terminal and clone the repository:
    ```bash
-   cd ~/cloudfiles/code/Users/*/
+   cd ~/cloudfiles/code/Users/$(whoami)
    git clone https://github.com/<your-user>/sentinel-fraud-mlops.git
    ```
 2. **Notebook 1** `backend/notebooks/1_azureml_pipeline.ipynb` (kernel *Python 3.10 - SDK v2*): connection, ingestion, data asset, components, pipelines v1 and v2 (~10-15 min each on serverless), champion/challenger and download of the model to `backend/notebooks/model`.
