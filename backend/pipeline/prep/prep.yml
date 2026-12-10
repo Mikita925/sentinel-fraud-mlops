@@ -1,0 +1,32 @@
+# Step 1 · Temporal split of applications (train / validation / test) + drift reference
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: sentinel_prep
+display_name: "Sentinel 1 · Temporal split"
+type: command
+inputs:
+  data:
+    type: uri_file
+  cutoff_month:
+    type: integer
+    default: 6
+    description: "First test month (2-7). Trains on months < cutoff_month - 1"
+outputs:
+  train:
+    type: uri_folder
+  validation:
+    type: uri_folder
+  test:
+    type: uri_folder
+  reference:
+    type: uri_folder
+code: .
+environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+command: >-
+  pip install -q "mlflow<2.19" &&
+  python prep.py
+  --data ${{inputs.data}}
+  --cutoff_month ${{inputs.cutoff_month}}
+  --train ${{outputs.train}}
+  --validation ${{outputs.validation}}
+  --test ${{outputs.test}}
+  --reference ${{outputs.reference}}

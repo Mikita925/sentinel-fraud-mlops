@@ -1,0 +1,334 @@
+{
+ "order": [
+  "income",
+  "name_email_similarity",
+  "prev_address_months_count",
+  "current_address_months_count",
+  "customer_age",
+  "days_since_request",
+  "intended_balcon_amount",
+  "zip_count_4w",
+  "velocity_6h",
+  "velocity_24h",
+  "velocity_4w",
+  "bank_branch_count_8w",
+  "date_of_birth_distinct_emails_4w",
+  "credit_risk_score",
+  "email_is_free",
+  "phone_home_valid",
+  "phone_mobile_valid",
+  "bank_months_count",
+  "has_other_cards",
+  "proposed_credit_limit",
+  "foreign_request",
+  "session_length_in_minutes",
+  "keep_alive_session",
+  "device_distinct_emails_8w",
+  "payment_type",
+  "employment_status",
+  "housing_status",
+  "source",
+  "device_os"
+ ],
+ "numeric": {
+  "income": {
+   "min": 0.1,
+   "max": 0.9,
+   "p01": 0.1,
+   "median": 0.6000000000000001,
+   "p99": 0.9,
+   "nullable": false,
+   "integer": false,
+   "description": "Annual income of the applicant (decile, 0.1 to 0.9)"
+  },
+  "name_email_similarity": {
+   "min": 1.4345504845275636e-06,
+   "max": 0.9999993177937188,
+   "p01": 0.019558067756123645,
+   "median": 0.5063081216734848,
+   "p99": 0.9975291765942693,
+   "nullable": false,
+   "integer": false,
+   "description": "Similarity between name and email (0 to 1)"
+  },
+  "prev_address_months_count": {
+   "min": 5.0,
+   "max": 377.0,
+   "p01": 8.0,
+   "median": 32.0,
+   "p99": 318.0,
+   "nullable": true,
+   "integer": true,
+   "description": "Months at previous address"
+  },
+  "current_address_months_count": {
+   "min": 0.0,
+   "max": 425.0,
+   "p01": 1.0,
+   "median": 51.0,
+   "p99": 371.0,
+   "nullable": true,
+   "integer": true,
+   "description": "Months at current address"
+  },
+  "customer_age": {
+   "min": 10.0,
+   "max": 90.0,
+   "p01": 10.0,
+   "median": 30.0,
+   "p99": 60.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Applicant age (rounded to the decade)"
+  },
+  "days_since_request": {
+   "min": 4.036859788721786e-09,
+   "max": 76.58147717238822,
+   "p01": 0.0002821198275270701,
+   "median": 0.0153860429355409,
+   "p99": 22.715342362887203,
+   "nullable": false,
+   "integer": false,
+   "description": "Days since the application was made"
+  },
+  "intended_balcon_amount": {
+   "min": 0.0001807800022068,
+   "max": 112.9569276953714,
+   "p01": 1.6307281189656595,
+   "median": 32.46064011338377,
+   "p99": 105.85561950185233,
+   "nullable": true,
+   "integer": false,
+   "description": "Initial amount to transfer"
+  },
+  "zip_count_4w": {
+   "min": 1.0,
+   "max": 6700.0,
+   "p01": 319.0,
+   "median": 1414.0,
+   "p99": 5189.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Applications from the same zip code in 4 weeks"
+  },
+  "velocity_6h": {
+   "min": -130.45692803910583,
+   "max": 16715.565404174275,
+   "p01": 857.9240065630507,
+   "median": 6274.609077430165,
+   "p99": 14278.323106438711,
+   "nullable": false,
+   "integer": false,
+   "description": "Applications per hour, last 6 h"
+  },
+  "velocity_24h": {
+   "min": 1376.778650301257,
+   "max": 9506.896596111665,
+   "p01": 2636.8107292134428,
+   "median": 5145.689341513138,
+   "p99": 8767.670133318034,
+   "nullable": false,
+   "integer": false,
+   "description": "Applications per hour, last 24 h"
+  },
+  "velocity_4w": {
+   "min": 2975.540227165919,
+   "max": 6994.764200834217,
+   "p01": 3437.0463448350233,
+   "median": 5214.324218678308,
+   "p99": 6799.271038139213,
+   "nullable": false,
+   "integer": false,
+   "description": "Applications per hour, last 4 weeks"
+  },
+  "bank_branch_count_8w": {
+   "min": 0.0,
+   "max": 2381.0,
+   "p01": 0.0,
+   "median": 10.0,
+   "p99": 1984.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Applications at the same branch in 8 weeks"
+  },
+  "date_of_birth_distinct_emails_4w": {
+   "min": 0.0,
+   "max": 39.0,
+   "p01": 1.0,
+   "median": 10.0,
+   "p99": 24.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Distinct emails with the same birth date in 4 weeks"
+  },
+  "credit_risk_score": {
+   "min": -170.0,
+   "max": 389.0,
+   "p01": -25.0,
+   "median": 117.0,
+   "p99": 305.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Internal credit risk score"
+  },
+  "email_is_free": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 1.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Free email domain (1 = yes)"
+  },
+  "phone_home_valid": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Valid home phone (1 = yes)"
+  },
+  "phone_mobile_valid": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 1.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Valid mobile phone (1 = yes)"
+  },
+  "bank_months_count": {
+   "min": 1.0,
+   "max": 32.0,
+   "p01": 1.0,
+   "median": 15.0,
+   "p99": 31.0,
+   "nullable": true,
+   "integer": true,
+   "description": "Age of previous account (months)"
+  },
+  "has_other_cards": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Has other cards with the bank (1 = yes)"
+  },
+  "proposed_credit_limit": {
+   "min": 190.0,
+   "max": 2100.0,
+   "p01": 200.0,
+   "median": 200.0,
+   "p99": 1500.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Proposed credit limit"
+  },
+  "foreign_request": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Request from another country (1 = yes)"
+  },
+  "session_length_in_minutes": {
+   "min": 0.0032623528255633,
+   "max": 85.89914319274027,
+   "p01": 0.8132768322878774,
+   "median": 5.3270028224720285,
+   "p99": 46.20148330455914,
+   "nullable": true,
+   "integer": false,
+   "description": "Web session length (minutes)"
+  },
+  "keep_alive_session": {
+   "min": 0.0,
+   "max": 1.0,
+   "p01": 0.0,
+   "median": 1.0,
+   "p99": 1.0,
+   "nullable": false,
+   "integer": true,
+   "description": "Chose to stay logged in (1 = yes)"
+  },
+  "device_distinct_emails_8w": {
+   "min": 0.0,
+   "max": 2.0,
+   "p01": 1.0,
+   "median": 1.0,
+   "p99": 2.0,
+   "nullable": true,
+   "integer": true,
+   "description": "Distinct emails from the same device in 8 weeks"
+  }
+ },
+ "categorical": {
+  "payment_type": {
+   "values": [
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE"
+   ],
+   "mode": "AB",
+   "description": "Credit plan type (anonymized)"
+  },
+  "employment_status": {
+   "values": [
+    "CA",
+    "CB",
+    "CC",
+    "CD",
+    "CE",
+    "CF",
+    "CG"
+   ],
+   "mode": "CA",
+   "description": "Employment status (anonymized)"
+  },
+  "housing_status": {
+   "values": [
+    "BA",
+    "BB",
+    "BC",
+    "BD",
+    "BE",
+    "BF",
+    "BG"
+   ],
+   "mode": "BC",
+   "description": "Housing status (anonymized)"
+  },
+  "source": {
+   "values": [
+    "INTERNET",
+    "TELEAPP"
+   ],
+   "mode": "INTERNET",
+   "description": "Application channel"
+  },
+  "device_os": {
+   "values": [
+    "linux",
+    "macintosh",
+    "other",
+    "windows",
+    "x11"
+   ],
+   "mode": "linux",
+   "description": "Device operating system"
+  }
+ },
+ "target": "fraud_bool"
+}

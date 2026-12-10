@@ -1,0 +1,186 @@
+{
+ "name": "account_opening_fraud",
+ "use_case": "Fraud detection in bank account opening applications",
+ "champion_model": "lightgbm",
+ "trained_at": "2026-12-10 05:51 UTC",
+ "data": {
+  "source": "Bank Account Fraud Dataset Suite (NeurIPS 2022), Base variant",
+  "data_version": "BAF-Base months 0-5",
+  "months": {
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "validation": [
+    5
+   ],
+   "test": [
+    6,
+    7
+   ]
+  },
+  "rows": {
+   "train": 675666,
+   "validation": 119323,
+   "test": 205011
+  },
+  "fraud_rate_%": {
+   "train": 0.998,
+   "validation": 1.183,
+   "test": 1.404
+  }
+ },
+ "policy": {
+  "fpr_review": 0.05,
+  "fpr_block": 0.01,
+  "review_threshold": 0.028257687604355864,
+  "block_threshold": 0.10005825532310898,
+  "decisions": {
+   "APPROVE": "score < review_threshold",
+   "REVIEW": "review_threshold <= score < block_threshold",
+   "BLOCK": "score >= block_threshold"
+  }
+ },
+ "comparison": {
+  "logistic_regression": {
+   "validation": {
+    "auc": 0.8829,
+    "auc_pr": 0.1552,
+    "recall": 0.5103,
+    "fpr": 0.05,
+    "precision": 0.1088,
+    "alerts_per_1000": 55.4,
+    "fpr_50_plus": 0.1155,
+    "fpr_under_50": 0.0364,
+    "fairness_fpr_ratio": 3.17
+   },
+   "test": {
+    "auc": 0.8814,
+    "auc_pr": 0.1597,
+    "recall": 0.4844,
+    "fpr": 0.0456,
+    "precision": 0.1312,
+    "alerts_per_1000": 51.8,
+    "fpr_50_plus": 0.1145,
+    "fpr_under_50": 0.0323,
+    "fairness_fpr_ratio": 3.54
+   },
+   "test_by_month": {
+    "6": {
+     "recall": 0.5228,
+     "fpr": 0.0562,
+     "auc": 0.8812,
+     "alerts_per_1000": 62.4,
+     "fraud_rate_%": 1.341
+    },
+    "7": {
+     "recall": 0.4454,
+     "fpr": 0.0339,
+     "auc": 0.8862,
+     "alerts_per_1000": 39.9,
+     "fraud_rate_%": 1.475
+    }
+   },
+   "review_threshold": 0.7334708013657993,
+   "block_threshold": 0.8982327409257462,
+   "training_seconds": 6.2
+  },
+  "gradient_boosting": {
+   "validation": {
+    "auc": 0.8885,
+    "auc_pr": 0.1557,
+    "recall": 0.5082,
+    "fpr": 0.05,
+    "precision": 0.1084,
+    "alerts_per_1000": 55.4,
+    "fpr_50_plus": 0.1143,
+    "fpr_under_50": 0.0367,
+    "fairness_fpr_ratio": 3.12
+   },
+   "test": {
+    "auc": 0.8848,
+    "auc_pr": 0.1652,
+    "recall": 0.5532,
+    "fpr": 0.0588,
+    "precision": 0.1182,
+    "alerts_per_1000": 65.7,
+    "fpr_50_plus": 0.1337,
+    "fpr_under_50": 0.0443,
+    "fairness_fpr_ratio": 3.02
+   },
+   "test_by_month": {
+    "6": {
+     "recall": 0.5462,
+     "fpr": 0.0615,
+     "auc": 0.8853,
+     "alerts_per_1000": 68.0,
+     "fraud_rate_%": 1.341
+    },
+    "7": {
+     "recall": 0.5602,
+     "fpr": 0.0558,
+     "auc": 0.8852,
+     "alerts_per_1000": 63.2,
+     "fraud_rate_%": 1.475
+    }
+   },
+   "review_threshold": 0.027144361041954227,
+   "block_threshold": 0.09353562946311399,
+   "training_seconds": 7.0
+  },
+  "lightgbm": {
+   "validation": {
+    "auc": 0.895,
+    "auc_pr": 0.1818,
+    "recall": 0.5322,
+    "fpr": 0.05,
+    "precision": 0.113,
+    "alerts_per_1000": 55.7,
+    "fpr_50_plus": 0.1131,
+    "fpr_under_50": 0.0369,
+    "fairness_fpr_ratio": 3.06
+   },
+   "test": {
+    "auc": 0.8901,
+    "auc_pr": 0.1861,
+    "recall": 0.581,
+    "fpr": 0.061,
+    "precision": 0.1194,
+    "alerts_per_1000": 68.3,
+    "fpr_50_plus": 0.1419,
+    "fpr_under_50": 0.0454,
+    "fairness_fpr_ratio": 3.13
+   },
+   "test_by_month": {
+    "6": {
+     "recall": 0.5807,
+     "fpr": 0.0668,
+     "auc": 0.8892,
+     "alerts_per_1000": 73.7,
+     "fraud_rate_%": 1.341
+    },
+    "7": {
+     "recall": 0.5812,
+     "fpr": 0.0545,
+     "auc": 0.8922,
+     "alerts_per_1000": 62.3,
+     "fraud_rate_%": 1.475
+    }
+   },
+   "review_threshold": 0.028257687604355864,
+   "block_threshold": 0.10005825532310898,
+   "training_seconds": 9.5
+  }
+ },
+ "fairness": {
+  "protected_group": "age >= 50",
+  "metric": "FPR ratio (predictive equality); 1.0 = equal treatment"
+ },
+ "versions": {
+  "scikit-learn": "1.5.2",
+  "mlflow": "2.18.0"
+ }
+}

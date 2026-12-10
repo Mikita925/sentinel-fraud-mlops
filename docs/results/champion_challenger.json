@@ -1,0 +1,39 @@
+{
+ "v1": {
+  "data_version": "BAF-Base months 0-3",
+  "champion": "lightgbm",
+  "recall": 0.4326,
+  "fpr": 0.0326,
+  "recall_at_fpr5": 0.5202,
+  "auc": 0.8854,
+  "by_month": {
+   "6": {
+    "recall": 0.4407,
+    "fpr": 0.0366
+   },
+   "7": {
+    "recall": 0.4244,
+    "fpr": 0.0282
+   }
+  }
+ },
+ "v2": {
+  "data_version": "BAF-Base months 0-5",
+  "champion": "lightgbm",
+  "recall": 0.581,
+  "fpr": 0.061,
+  "recall_at_fpr5": 0.5386,
+  "auc": 0.8901,
+  "by_month": {
+   "6": {
+    "recall": 0.5807,
+    "fpr": 0.0668
+   },
+   "7": {
+    "recall": 0.5812,
+    "fpr": 0.0545
+   }
+  }
+ },
+ "production": "v2"
+}

@@ -1,0 +1,39 @@
+# Step 2 · Trains 3 models (logistic regression, gradient boosting, LightGBM), picks a champion, registers it with MLflow
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: sentinel_train
+display_name: "Sentinel 2 · Champion vs. challengers + MLflow registration"
+type: command
+inputs:
+  train:
+    type: uri_folder
+  validation:
+    type: uri_folder
+  test:
+    type: uri_folder
+  reference:
+    type: uri_folder
+  learning_rate:
+    type: number
+    default: 0.1
+  model_name:
+    type: string
+    default: account_opening_fraud
+  data_version:
+    type: string
+    default: BAF-Base
+outputs:
+  model:
+    type: uri_folder
+code: .
+environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+command: >-
+  pip install -q "mlflow<2.19" "lightgbm==4.5.0" &&
+  python train.py
+  --train ${{inputs.train}}
+  --validation ${{inputs.validation}}
+  --test ${{inputs.test}}
+  --reference ${{inputs.reference}}
+  --learning_rate ${{inputs.learning_rate}}
+  --model_name ${{inputs.model_name}}
+  --data_version ${{inputs.data_version}}
+  --model ${{outputs.model}}

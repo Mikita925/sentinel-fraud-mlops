@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel · Account-opening fraud detection</title>
+<meta name="description" content="MLOps fraud-scoring service for bank account opening. Analytics as a Service (AaaS), Data Science Diploma, Pacífico Business School.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2Z" fill="none" stroke="#9fb7d6" stroke-width="1.8"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>Sentinel</b><small>Fraud Risk Platform</small></div>
+  </div>
+  <div class="nav-label">Fraud operations</div>
+  <nav>
+    <button class="nav active" data-view="score"><span>01</span>Score an application</button>
+    <button class="nav" data-view="queue"><span>02</span>Alert queue</button>
+    <div class="nav-label">Model risk management</div>
+    <button class="nav" data-view="monitoring"><span>03</span>Monitoring &amp; drift</button>
+    <button class="nav" data-view="model"><span>04</span>Model &amp; fairness</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div id="service-status" class="status">Connecting…</div>
+    <a id="swagger-link" href="#" target="_blank">REST API · Swagger ↗</a>
+    <div class="credit">Analytics as a Service (AaaS)<br>Data Science Diploma<br><b>Pacífico Business School</b><br>Isabel Makishi · Beatriz Landeo</div>
+  </div>
+</aside>
+
+<main>
+  <header class="page-head">
+    <div>
+      <div class="crumb">Sentinel &nbsp;/&nbsp; <span id="crumb-view">Score an application</span></div>
+      <h1 id="view-title">Score an application</h1>
+      <p id="view-sub">Real-time fraud score for a digital bank account opening application.</p>
+    </div>
+    <div class="chip" id="model-chip">model …</div>
+  </header>
+
+  <div class="connection-bar" id="connection" hidden>
+    <b>API URL</b>
+    <input id="api-url" placeholder="https://xxxx.trycloudflare.com  or  https://sentinel-xxxx.azurewebsites.net">
+    <button class="btn-sec" id="connect">Connect</button>
+    <span id="connection-msg"></span>
+  </div>
+
+  <!-- 01 SCORE -->
+  <section id="view-score" class="view active">
+    <div class="score-grid">
+      <form id="form" class="card">
+        <div class="form-bar">
+          <span>Load a real application from the dataset:</span>
+          <button type="button" class="btn-sec" data-example="legitimate">Legitimate</button>
+          <button type="button" class="btn-sec" data-example="suspicious">Suspicious</button>
+        </div>
+        <div id="fields"></div>
+        <button type="submit" class="btn-pri">Score fraud risk</button>
+      </form>
+      <div class="card result-panel" id="result">
+        <div class="empty">Load an example or fill in the application and press <b>Score</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 QUEUE -->
+  <section id="view-queue" class="view">
+    <div class="card actions">
+      <label class="file-btn">Upload a CSV of applications<input type="file" id="batch-csv" accept=".csv"></label>
+      <button class="btn-sec" id="batch-sample">Use real sample from month 7</button>
+      <a class="btn-sec" id="batch-download" hidden>Download full queue (CSV)</a>
+    </div>
+    <div id="batch-kpis" class="kpis"></div>
+    <div class="card"><div id="batch-table" class="empty">The queue ranks applications from highest to lowest risk for the fraud prevention team.</div></div>
+  </section>
+
+  <!-- 03 MONITORING -->
+  <section id="view-monitoring" class="view">
+    <div class="two-col">
+      <div class="card">
+        <h3>Month-by-month performance (out-of-time data)</h3>
+        <p class="note">Using the threshold set on the validation month. If the share of legitimate customers flagged (FPR) drifts away from 5 %, the threshold is off: a signal to retrain.</p>
+        <div id="months-chart"></div>
+      </div>
+      <div class="card">
+        <h3>Data drift (PSI) against the training data</h3>
+        <div class="actions">
+          <label class="file-btn">Upload CSV<input type="file" id="drift-csv" accept=".csv"></label>
+          <button class="btn-sec" id="drift-sample">Use real sample from month 7</button>
+        </div>
+        <div id="drift-chart" class="empty">PSI &lt; 0.10 stable · 0.10–0.25 watch · &gt; 0.25 alert.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MODEL -->
+  <section id="view-model" class="view">
+    <div id="snapshot-note" class="notice" hidden>Showing the bundled model card snapshot. Connect the API to see the live model.</div>
+    <div class="card"><h3>Champion vs. challengers</h3><div id="models-table"></div></div>
+    <div class="two-col">
+      <div class="card"><h3>Fairness by age (predictive equality)</h3><div id="fairness-chart"></div></div>
+      <div class="card"><h3>Lineage and decision policy</h3><div id="lineage"></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Developed by <b>Isabel Makishi</b> and <b>Beatriz Landeo</b> for the course <b>Analytics as a Service (AaaS)</b>,
+    Data Science Diploma, <b>Pacífico Business School</b> (Lima, 2026). Data: Bank Account Fraud Dataset Suite (Jesus et al., NeurIPS 2022).
+  </footer>
+</main>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Local machine / Azure ML Compute Instance (Python 3.10)
+scikit-learn==1.5.2
+lightgbm==4.5.0
+pandas>=1.5,<2.3
+numpy<2
+mlflow<2.19
+fastapi
+uvicorn
+python-multipart
+matplotlib
+kagglehub
+# Azure ML only (notebook 1)
+azure-ai-ml
+azure-identity
+# Tests
+pytest
+httpx

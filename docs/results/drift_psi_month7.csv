@@ -1,0 +1,13 @@
+feature,type,psi,level
+velocity_4w,numeric,3.9897,ALERT
+velocity_24h,numeric,2.6448,ALERT
+velocity_6h,numeric,1.4473,ALERT
+zip_count_4w,numeric,0.8894,ALERT
+date_of_birth_distinct_emails_4w,numeric,0.5613,ALERT
+credit_risk_score,numeric,0.3136,ALERT
+session_length_in_minutes,numeric,0.1198,WATCH
+bank_branch_count_8w,numeric,0.1045,WATCH
+income,numeric,0.0718,STABLE
+current_address_months_count,numeric,0.0717,STABLE
+proposed_credit_limit,numeric,0.0657,STABLE
+payment_type,categorical,0.0503,STABLE

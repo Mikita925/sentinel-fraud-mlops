@@ -1,0 +1,20 @@
+# Heavy data (downloaded with backend/scripts/download_data.py)
+backend/data/Base.csv
+*.zip
+# Local artifacts
+mlflow.db
+mlruns/
+backend/outputs/
+backend/deploy/
+backend/notebooks/model/
+backend/notebooks/models/
+logs/
+cloudflared
+*.log
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.azure/
+# Secrets: never commit
+config.json
+.env
