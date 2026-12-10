@@ -35,5 +35,5 @@ command: >-
   --reference ${{inputs.reference}}
   --learning_rate ${{inputs.learning_rate}}
   --model_name ${{inputs.model_name}}
-  --data_version ${{inputs.data_version}}
+  --data_version "${{inputs.data_version}}"
   --model ${{outputs.model}}
