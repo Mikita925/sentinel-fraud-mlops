@@ -271,9 +271,9 @@ def main():
         except Exception as e:
             print("Could not register the model (no registry?):", e)
 
-    if os.path.exists(a.model):
-        shutil.rmtree(a.model)
-    shutil.copytree(tmp, a.model)
+    # In Azure ML the output folder is a mounted path: it cannot be deleted, only filled
+    os.makedirs(a.model, exist_ok=True)
+    shutil.copytree(tmp, a.model, dirs_exist_ok=True)
     if not active:
         mlflow.end_run()
 
