@@ -79,8 +79,8 @@ Requirements: an Azure subscription (e.g. *Azure for Students*), an Azure ML wor
 
 1. On the Compute Instance, open a Terminal and clone the repository:
    ```bash
-   cd ~/cloudfiles/code/Users/$(whoami)
-   git clone https://github.com/<your-user>/sentinel-fraud-mlops.git
+   cd ~/cloudfiles/code/Users/*/
+   git clone https://github.com/Mikita925/sentinel-fraud-mlops.git
    ```
 2. **Notebook 1** `backend/notebooks/1_azureml_pipeline.ipynb` (kernel *Python 3.10 - SDK v2*): connection, ingestion, data asset, components, pipelines v1 and v2 (~10-15 min each on serverless), champion/challenger and download of the model to `backend/notebooks/model`.
 3. **Notebook 2** `backend/notebooks/2_fastapi_public_url.ipynb`: starts the API on port 8000 and publishes it with a Cloudflare tunnel. It prints the public URL (`https://….trycloudflare.com/app/`) and Swagger (`…/docs`).
@@ -88,7 +88,7 @@ Requirements: an Azure subscription (e.g. *Azure for Students*), an Azure ML wor
 
 ### Option B · Google Colab (no Azure ML)
 ```python
-!git clone https://github.com/<your-user>/sentinel-fraud-mlops.git
+!git clone https://github.com/Mikita925/sentinel-fraud-mlops.git
 %cd sentinel-fraud-mlops
 !pip install -q -r requirements.txt
 !python backend/scripts/download_data.py     # backend/data/Base.csv from Kaggle (or BAF_DATA_URL)
@@ -108,7 +108,7 @@ print(eval_js("google.colab.kernel.proxyPort(8000)") + "app/")
 
 ### Option C · Your computer
 ```bash
-git clone https://github.com/<your-user>/sentinel-fraud-mlops.git
+git clone https://github.com/Mikita925/sentinel-fraud-mlops.git
 cd sentinel-fraud-mlops
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

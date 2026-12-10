@@ -26,6 +26,12 @@
   Team: <b>Isabel Makishi</b> and <b>Beatriz Landeo</b>
 </p>
 
+<p align="center">
+  <a href="https://mikita925.github.io/sentinel-fraud-mlops/"><b>Live web console</b></a> ·
+  <a href="docs/RUNBOOK.md"><b>Runbook</b></a> ·
+  <a href="docs/model_card.md"><b>Model card</b></a>
+</p>
+
 ---
 
 ## Table of contents
@@ -100,6 +106,9 @@ Decision policy (thresholds are fixed on the **validation month**, never on test
 | **BLOCK** | score ≥ block threshold | Block and send to the fraud prevention team (≈ 1% of legitimate applicants) |
 
 ## 4. Screens
+
+**Live demo:** <https://mikita925.github.io/sentinel-fraud-mlops/>. Add `?api=<public API URL>` to connect it to the
+running service; without it the page shows the bundled model card.
 
 <table>
   <tr>
@@ -304,7 +313,7 @@ sentinel-fraud-mlops/
 Run everything locally (Python 3.10) without Azure:
 
 ```bash
-git clone https://github.com/<your-user>/sentinel-fraud-mlops.git
+git clone https://github.com/Mikita925/sentinel-fraud-mlops.git
 cd sentinel-fraud-mlops
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
