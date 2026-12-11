@@ -156,6 +156,16 @@ flowchart LR
     URL --> SYS
 ```
 
+The same pipeline running in **Azure Machine Learning**, both versions completed (data asset `baf-base` →
+`prep` → `train` → registered model):
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/azureml_pipeline_v1.png" alt="Pipeline v1 in Azure ML"><br><sub><b>v1</b> · <code>sentinel-v1-months-0-3</code> → model version 3 (archived)</sub></td>
+    <td width="50%"><img src="docs/images/azureml_pipeline_v2.png" alt="Pipeline v2 in Azure ML"><br><sub><b>v2</b> · <code>sentinel-v2-months-0-5</code> → model version 4 (production)</sub></td>
+  </tr>
+</table>
+
 Request flow for one application:
 
 ```mermaid
